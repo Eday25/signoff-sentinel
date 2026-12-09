@@ -1,0 +1,7 @@
+node_modules/
+.forge/
+.codegeist/
+*.log
+.forge-token
+# Local submission material: contains the judges installation link + user steps
+SUBMISSION.md

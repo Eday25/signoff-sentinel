@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "@forge/api": "^5.0.0",
+    "@forge/bridge": "^5.0.0",
+    "@forge/react": "^11.0.0",
+    "@forge/resolver": "^1.6.0",
+    "react": "^18.3.1"
+  },
+  "description": "Signoff Sentinel \u2014 Forge app that audits whether Jira approvals still cover current scope. Codegeist 2026, Apps for Business Teams.",
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "signoff-sentinel",
+  "private": true,
+  "scripts": {
+    "demo": "node demo/demo.mjs",
+    "mock": "node demo/render-mock.mjs",
+    "test": "node --test test/signoff.test.mjs test/fixtures.test.mjs"
+  },
+  "version": "2.1.1"
+}

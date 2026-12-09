@@ -1,0 +1,100 @@
+# Signoff Sentinel — Codegeist 2026 (Apps for Business Teams)
+# Bonus targets: Best Agents (rovo:agent) + Best app with Atlassian MCP (rovo:mcp).
+# app.id below is the real registered app (production deployed 9 Dec 2026).
+# app.rovo metadata added 9 Dec 2026 ahead of the 5 Jan 2027 enforcement
+# date for rovo:mcp apps — requires a redeploy to take effect live.
+modules:
+  jira:issuePanel:
+    - key: signoff-sentinel-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Signoff Sentinel
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:agent:
+    - key: signoff-sentinel-agent
+      name: Signoff Sentinel
+      description: Audits whether a Jira issue's approvals still cover its current scope.
+      prompt: >
+        You are Signoff Sentinel. When asked if an issue is approved, ready,
+        or whose sign-off is missing, call audit-signoff with the issue key
+        and report the verdict, score, findings and next actions exactly as
+        returned, including the receipt ID. If no issue key is given, ask
+        for one instead of guessing. When asked whether a single comment or
+        message counts as an approval or rejection, call check-approval-text
+        with that text. Never invent an approval, approver, or verdict that
+        the action did not return.
+      conversationStarters:
+        - Is PROC-127 actually approved?
+        - Check the sign-off on this issue — whose approval is still missing?
+        - Did this comment count as an approval? "[Legal] disetujui, silakan lanjut."
+      actions:
+        - audit-signoff
+        - check-approval-text
+      followUpPrompt: >
+        Suggest follow-ups such as asking whose re-approval is needed, or
+        auditing another issue key the user mentions.
+  rovo:mcp:
+    - key: signoff-sentinel-mcp
+      name: Signoff Sentinel MCP
+      tools:
+        - audit-signoff
+        - check-approval-text
+  action:
+    - key: audit-signoff
+      name: Audit issue sign-off
+      function: auditSignoffAction
+      actionVerb: GET
+      description: >
+        Audits a Jira issue's approvals (EN+ID): stale sign-off after scope
+        change, self-approval, missing role sign-offs. Returns verdict, score,
+        findings, next actions and a deterministic receipt.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key to audit, for example PROC-127.
+    - key: check-approval-text
+      name: Check approval text
+      function: checkApprovalTextAction
+      actionVerb: GET
+      description: >
+        Classifies a single comment/message as approval, rejection, or neither,
+        and detects a tagged approver role such as [Finance] or [Legal].
+      inputs:
+        text:
+          title: Text
+          type: string
+          required: true
+          description: The comment or message text to classify.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: auditSignoffAction
+      handler: index.auditSignoffAction
+    - key: checkApprovalTextAction
+      handler: index.checkApprovalTextAction
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/189fd4d7-7e44-467f-9c20-4bac0713695a
+  rovo:
+    tag: signoff
+    description: >-
+      Audits Jira approvals vs current scope: stale sign-off, missing
+      roles, deterministic receipt (EN+ID)
+    keywords:
+      - approval
+      - sign-off
+      - audit
+      - jira
