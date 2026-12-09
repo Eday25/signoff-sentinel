@@ -58,6 +58,11 @@ decision-page linking, approval expiry policies per project, Marketplace listing
 Built with AI assistance (Muse) directed by the entrant; logic and tests
 reviewed and verified locally. The app itself uses no generative AI.
 
+## Try it out links
+- Source (public): https://github.com/Eday25/signoff-sentinel
+- Privacy policy: https://eday25.github.io/signoff-sentinel-privacy/
+- Installation link: lihat SUBMISSION.md (paste persis)
+
 ## Built with (tags)
 atlassian-forge, jira, rovo, mcp, javascript, ui-kit
 
